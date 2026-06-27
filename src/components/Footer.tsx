@@ -29,8 +29,8 @@ export function Footer() {
           <h4 className="font-bold text-[var(--sea-ink)] mb-4">Contact</h4>
           <ul className="flex flex-col gap-2 text-sm text-[var(--sea-ink-soft)]">
             <li>info@sternkraft.com</li>
-            <li>+1 (555) 123-4567</li>
-            <li>123 Architecture Blvd,<br/>Design District, NY</li>
+            <li>07046441741</li>
+            <li>www.sternkraft.com</li>
           </ul>
         </div>
       </div>

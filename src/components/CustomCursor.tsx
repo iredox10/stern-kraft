@@ -92,8 +92,7 @@ export function CustomCursor() {
           x: mousePosition.x - 24,
           y: mousePosition.y - 24,
           scale: isClicking ? 0.9 : isHovering ? 1.5 : 1,
-          backgroundColor: isHovering ? 'rgba(96, 215, 207, 0.1)' : 'transparent',
-          borderColor: isHovering ? 'transparent' : 'var(--lagoon)'
+          opacity: isHovering ? 0.5 : 1,
         }}
         transition={{ type: "spring", stiffness: 250, damping: 20, mass: 0.8 }}
       />
