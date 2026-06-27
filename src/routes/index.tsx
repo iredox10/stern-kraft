@@ -22,28 +22,28 @@ function PortfolioImage({ src, title, subtitle, className, category }: { src: st
         className="absolute inset-0 bg-cover bg-center transition-all duration-1000 group-hover:scale-110 group-hover:opacity-60"
         style={{ backgroundImage: `url('${src}')` }}
       ></div>
-      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-500"></div>
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 md:opacity-60 md:group-hover:opacity-90 transition-opacity duration-500"></div>
       
       {/* Category Tag */}
       <div className="absolute top-6 left-6 z-10 overflow-hidden">
         <motion.span 
-          className="inline-block px-3 py-1 bg-white/10 backdrop-blur-md border border-white/20 text-white text-[0.65rem] tracking-[0.2em] uppercase transform -translate-y-[150%] group-hover:translate-y-0 transition-transform duration-500"
+          className="inline-block px-3 py-1 bg-white/10 backdrop-blur-md border border-white/20 text-white text-[0.65rem] tracking-[0.2em] uppercase transform translate-y-0 md:-translate-y-[150%] md:group-hover:translate-y-0 transition-transform duration-500"
         >
           {category}
         </motion.span>
       </div>
 
-      <div className="absolute bottom-0 left-0 w-full p-8 md:p-10 transform translate-y-6 group-hover:translate-y-0 transition-transform duration-500 z-10">
+      <div className="absolute bottom-0 left-0 w-full p-8 md:p-10 transform translate-y-0 md:translate-y-6 md:group-hover:translate-y-0 transition-transform duration-500 z-10">
         <h3 className="font-sans font-bold text-white text-2xl md:text-4xl tracking-wide mb-3 drop-shadow-lg">
           {title}
         </h3>
-        <p className="text-white/70 text-sm md:text-base font-light max-w-sm drop-shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+        <p className="text-white/70 text-sm md:text-base font-light max-w-sm drop-shadow-md opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 delay-100">
           {subtitle}
         </p>
       </div>
       
       {/* Animated Arrow */}
-      <div className="absolute bottom-10 right-10 w-12 h-12 rounded-full border border-white/30 flex items-center justify-center text-white opacity-0 transform translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 delay-150 backdrop-blur-md">
+      <div className="absolute bottom-10 right-10 w-12 h-12 rounded-full border border-white/30 flex items-center justify-center text-white opacity-100 md:opacity-0 transform translate-x-0 md:translate-x-4 md:group-hover:opacity-100 md:group-hover:translate-x-0 transition-all duration-500 delay-150 backdrop-blur-md hidden md:flex">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </div>
     </motion.div>
