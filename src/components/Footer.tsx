@@ -30,7 +30,6 @@ export function Footer() {
           <ul className="flex flex-col gap-2 text-sm text-[var(--sea-ink-soft)]">
             <li>info@sternkraft.com</li>
             <li>07046441741</li>
-            <li>www.sternkraft.com</li>
           </ul>
         </div>
       </div>

@@ -178,27 +178,84 @@ function App() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="page-wrap py-24 md:py-32 relative">
+      {/* Contact Section */}
+      <section id="contact" className="page-wrap py-32 md:py-48 relative border-t border-[var(--line)]">
         <motion.div 
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="bg-[var(--sea-ink)] relative overflow-hidden p-12 md:p-24 text-center flex flex-col items-center shadow-2xl"
+          className="max-w-5xl mx-auto flex flex-col gap-16 md:gap-24"
         >
-          <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.1),transparent_70%)]"></div>
-          
-          <h2 className="display-title text-4xl md:text-6xl font-bold text-white mb-6 relative z-10 tracking-tight">
-            Ready to Build Your Future?
-          </h2>
-          <p className="text-white/70 text-lg md:text-2xl max-w-2xl mb-12 relative z-10 font-light">
-            Let's discuss your next project and see how Stern Kraft Developments can turn your vision into reality.
-          </p>
-          <div className="relative z-10 flex flex-wrap justify-center gap-6">
-            <a href="#contact" className="px-10 py-5 bg-white text-[var(--sea-ink)] text-sm tracking-[0.2em] uppercase font-bold hover:bg-[var(--foam)] transition-colors shadow-2xl">
-              Get in Touch
-            </a>
+          {/* Header Typography */}
+          <div className="text-center md:text-left">
+            <span className="island-kicker mb-6 block w-max mx-auto md:mx-0">Let's Talk</span>
+            <h2 className="display-title text-5xl md:text-7xl lg:text-[5.5rem] font-bold text-[var(--sea-ink)] tracking-tight leading-[1.1] mb-6">
+              Ready to build <br/> your future?
+            </h2>
+            <p className="text-[var(--sea-ink-soft)] text-lg md:text-2xl font-light max-w-xl">
+              Tell us about your project, and let's craft something extraordinary together.
+            </p>
+          </div>
+
+          <div className="flex flex-col md:flex-row gap-16 md:gap-24">
+            {/* Contact Details */}
+            <div className="w-full md:w-1/3 flex flex-col gap-8 text-[var(--sea-ink)]">
+              <div>
+                <span className="text-[var(--sea-ink-soft)] text-xs font-bold uppercase tracking-widest block mb-2">Email</span>
+                <a href="mailto:info@sternkraft.com" className="text-xl hover:text-[var(--sea-ink-soft)] transition-colors">info@sternkraft.com</a>
+              </div>
+              <div>
+                <span className="text-[var(--sea-ink-soft)] text-xs font-bold uppercase tracking-widest block mb-2">Phone</span>
+                <a href="tel:07046441741" className="text-xl hover:text-[var(--sea-ink-soft)] transition-colors">07046441741</a>
+              </div>
+            </div>
+
+            {/* FormSubmit Form - Ultra Minimalist */}
+            <div className="w-full md:w-2/3">
+              <form action="https://formsubmit.co/info@sternkraft.com" method="POST" className="flex flex-col gap-12">
+                <input type="hidden" name="_subject" value="New Inquiry from Stern Kraft Website!" />
+                <input type="hidden" name="_captcha" value="false" />
+                <input type="hidden" name="_template" value="table" />
+                
+                <div className="relative group">
+                  <input 
+                    type="text" 
+                    name="name" 
+                    required 
+                    placeholder="What is your name?"
+                    className="w-full bg-transparent border-b border-[var(--sea-ink)]/20 text-[var(--sea-ink)] text-2xl py-4 focus:outline-none focus:border-[var(--sea-ink)] transition-colors placeholder:text-[var(--sea-ink-soft)]"
+                  />
+                </div>
+
+                <div className="relative group">
+                  <input 
+                    type="email" 
+                    name="email" 
+                    required 
+                    placeholder="Your email address?"
+                    className="w-full bg-transparent border-b border-[var(--sea-ink)]/20 text-[var(--sea-ink)] text-2xl py-4 focus:outline-none focus:border-[var(--sea-ink)] transition-colors placeholder:text-[var(--sea-ink-soft)]"
+                  />
+                </div>
+
+                <div className="relative group">
+                  <textarea 
+                    name="message" 
+                    required 
+                    placeholder="Tell us about your vision..."
+                    rows={1}
+                    className="w-full bg-transparent border-b border-[var(--sea-ink)]/20 text-[var(--sea-ink)] text-2xl py-4 focus:outline-none focus:border-[var(--sea-ink)] transition-colors placeholder:text-[var(--sea-ink-soft)] resize-none overflow-hidden min-h-[60px]"
+                  ></textarea>
+                </div>
+
+                <button 
+                  type="submit" 
+                  className="self-start md:self-end px-12 py-5 bg-[var(--sea-ink)] text-[var(--bg-base)] text-sm tracking-[0.2em] uppercase font-bold hover:bg-[var(--sea-ink-soft)] transition-colors mt-8"
+                >
+                  Send Inquiry
+                </button>
+              </form>
+            </div>
           </div>
         </motion.div>
       </section>
