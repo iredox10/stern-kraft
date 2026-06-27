@@ -1,7 +1,7 @@
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import React from 'react'
 
-export function ServiceCard({ title, description, icon }: { title: string, description: string, icon: React.ReactNode }) {
+export function ServiceCard({ title, description, icon, image }: { title: string, description: string, icon: React.ReactNode, image: string }) {
   const x = useMotionValue(0)
   const y = useMotionValue(0)
 
@@ -48,11 +48,23 @@ export function ServiceCard({ title, description, icon }: { title: string, descr
       }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative feature-card rounded-2xl p-8 flex flex-col items-start gap-4 transition-colors duration-300 group"
+      className="relative feature-card h-[380px] rounded-2xl overflow-hidden flex flex-col items-start gap-4 transition-colors duration-300 group cursor-pointer shadow-lg hover:shadow-2xl"
     >
+      {/* Background that acts as base color */}
+      <div className="absolute inset-0 bg-[var(--foam)] transition-colors duration-500 group-hover:bg-black"></div>
+      
+      {/* Background Image Reveal */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center opacity-0 group-hover:opacity-100 scale-100 group-hover:scale-110 transition-all duration-700 ease-out z-0"
+        style={{ backgroundImage: `url('${image}')` }}
+      ></div>
+      
+      {/* Gradient Overlay so text remains visible when image reveals */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0"></div>
+
       {/* Glare Effect */}
       <motion.div
-        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 mix-blend-overlay"
+        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 mix-blend-overlay"
         style={{
           background: useTransform(
             () => `radial-gradient(circle at ${glareX.get()} ${glareY.get()}, rgba(255,255,255,0.4) 0%, transparent 60%)`
@@ -61,13 +73,28 @@ export function ServiceCard({ title, description, icon }: { title: string, descr
       />
       
       {/* Content moved forward in Z-space */}
-      <div className="p-3 bg-[var(--lagoon)]/10 text-[var(--lagoon-deep)] rounded-xl border border-[var(--lagoon)]/20 transform" style={{ transform: "translateZ(30px)" }}>
-        {icon}
+      <div className="relative z-10 p-8 h-full flex flex-col justify-end w-full">
+        <div 
+          className="mb-auto p-4 bg-[var(--bg-base)] text-[var(--sea-ink)] group-hover:bg-white/10 group-hover:text-white group-hover:backdrop-blur-md self-start rounded-xl shadow-sm transition-all duration-500 transform" 
+          style={{ transform: "translateZ(30px)" }}
+        >
+          {icon}
+        </div>
+        
+        <h3 
+          className="font-bold text-2xl mb-2 text-[var(--sea-ink)] group-hover:text-white transition-colors duration-500 transform" 
+          style={{ transform: "translateZ(20px)" }}
+        >
+          {title}
+        </h3>
+        
+        <p 
+          className="text-[var(--sea-ink-soft)] group-hover:text-white/80 leading-relaxed transition-colors duration-500 transform" 
+          style={{ transform: "translateZ(10px)" }}
+        >
+          {description}
+        </p>
       </div>
-      <h3 className="font-bold text-xl text-[var(--sea-ink)] transform" style={{ transform: "translateZ(20px)" }}>{title}</h3>
-      <p className="text-[var(--sea-ink-soft)] leading-relaxed transform" style={{ transform: "translateZ(10px)" }}>
-        {description}
-      </p>
     </motion.div>
   )
 }

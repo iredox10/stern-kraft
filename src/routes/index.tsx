@@ -96,18 +96,19 @@ function App() {
           className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
         >
           {[
-            { title: "Architectural Design", desc: "Innovative and sustainable architectural solutions tailored to your unique vision.", icon: <Home size={28} /> },
-            { title: "Interior Design", desc: "Crafting spaces that inspire. We balance aesthetics and functionality.", icon: <Paintbrush size={28} /> },
-            { title: "Landscape Design", desc: "Seamlessly blending the built environment with nature.", icon: <TreePine size={28} /> },
-            { title: "Structural Design", desc: "Robust structural engineering ensuring safety and longevity.", icon: <Cuboid size={28} /> },
-            { title: "3D Visualization", desc: "State-of-the-art 3D rendering so you experience it before it's built.", icon: <MonitorPlay size={28} /> },
-            { title: "Master Planning", desc: "Comprehensive urban planning to optimize space and flow.", icon: <PencilRuler size={28} /> }
+            { title: "Architectural Design", desc: "Innovative and sustainable architectural solutions tailored to your unique vision.", icon: <Home size={28} />, image: "/assets/images/IMG_0336.jpeg" },
+            { title: "Interior Design", desc: "Crafting spaces that inspire. We balance aesthetics and functionality.", icon: <Paintbrush size={28} />, image: "/assets/images/IMG_2622.jpeg" },
+            { title: "Landscape Design", desc: "Seamlessly blending the built environment with nature.", icon: <TreePine size={28} />, image: "/assets/images/58f4273efe29766089433cf70c532199.jpeg" },
+            { title: "Structural Design", desc: "Robust structural engineering ensuring safety and longevity.", icon: <Cuboid size={28} />, image: "/assets/images/IMG_0335.jpeg" },
+            { title: "3D Visualization", desc: "State-of-the-art 3D rendering so you experience it before it's built.", icon: <MonitorPlay size={28} />, image: "/assets/images/9b9ff3549a6e1d316ccb77f45652ac5c.jpeg" },
+            { title: "Master Planning", desc: "Comprehensive urban planning to optimize space and flow.", icon: <PencilRuler size={28} />, image: "/assets/images/de87d464ea29a4a31a98f5bd5b0c7b6b.jpeg" }
           ].map((service, i) => (
             <motion.div key={i} variants={itemVariants} style={{ perspective: 1000 }}>
               <ServiceCard 
                 title={service.title} 
                 description={service.desc}
                 icon={service.icon}
+                image={service.image}
               />
             </motion.div>
           ))}
