@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { Hero } from '../components/Hero'
-import { ServiceCard } from '../components/ServiceCard'
+import { ServiceBlock } from '../components/ServiceCard'
 import { Home, Paintbrush, TreePine, Cuboid, MonitorPlay, PencilRuler } from 'lucide-react'
 import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from 'framer-motion'
 import React from 'react'
@@ -82,7 +82,7 @@ function App() {
       <Hero />
       
       {/* Services Section */}
-      <section id="services" className="page-wrap py-24 md:py-32">
+      <section id="services" className="pt-24 md:pt-32 pb-12 page-wrap">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -90,37 +90,31 @@ function App() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16 md:mb-24"
         >
-          <span className="island-kicker mb-4 block text-center">What We Do</span>
-          <h2 className="display-title text-4xl md:text-5xl lg:text-6xl font-bold text-[var(--sea-ink)]">
+          <span className="island-kicker mb-4 block text-center mx-auto w-max">What We Do</span>
+          <h2 className="display-title text-5xl md:text-6xl lg:text-8xl font-bold text-[var(--sea-ink)] tracking-tight">
             Our Expertise
           </h2>
         </motion.div>
         
-        <motion.div 
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
-        >
+        <div className="w-full">
           {[
-            { title: "Architectural Design", desc: "Innovative and sustainable architectural solutions tailored to your unique vision.", icon: <Home size={28} />, image: "/assets/images/IMG_0336.jpeg" },
-            { title: "Interior Design", desc: "Crafting spaces that inspire. We balance aesthetics and functionality.", icon: <Paintbrush size={28} />, image: "/assets/images/IMG_2622.jpeg" },
-            { title: "Landscape Design", desc: "Seamlessly blending the built environment with nature.", icon: <TreePine size={28} />, image: "/assets/images/58f4273efe29766089433cf70c532199.jpeg" },
-            { title: "Structural Design", desc: "Robust structural engineering ensuring safety and longevity.", icon: <Cuboid size={28} />, image: "/assets/images/IMG_0335.jpeg" },
-            { title: "3D Visualization", desc: "State-of-the-art 3D rendering so you experience it before it's built.", icon: <MonitorPlay size={28} />, image: "/assets/images/9b9ff3549a6e1d316ccb77f45652ac5c.jpeg" },
-            { title: "Master Planning", desc: "Comprehensive urban planning to optimize space and flow.", icon: <PencilRuler size={28} />, image: "/assets/images/de87d464ea29a4a31a98f5bd5b0c7b6b.jpeg" }
+            { title: "Architectural Design", desc: "Innovative and sustainable architectural solutions tailored to your unique vision.", icon: <Home size={32} strokeWidth={1.5} />, image: "/assets/images/IMG_0336.jpeg" },
+            { title: "Interior Design", desc: "Crafting spaces that inspire. We balance aesthetics and functionality flawlessly.", icon: <Paintbrush size={32} strokeWidth={1.5} />, image: "/assets/images/IMG_2622.jpeg" },
+            { title: "Landscape Design", desc: "Seamlessly blending the built environment with the surrounding natural elements.", icon: <TreePine size={32} strokeWidth={1.5} />, image: "/assets/images/58f4273efe29766089433cf70c532199.jpeg" },
+            { title: "Structural Design", desc: "Robust structural engineering ensuring unparalleled safety and longevity.", icon: <Cuboid size={32} strokeWidth={1.5} />, image: "/assets/images/IMG_0335.jpeg" },
+            { title: "3D Visualization", desc: "State-of-the-art 3D rendering so you experience it in stunning detail before it's built.", icon: <MonitorPlay size={32} strokeWidth={1.5} />, image: "/assets/images/9b9ff3549a6e1d316ccb77f45652ac5c.jpeg" },
+            { title: "Master Planning", desc: "Comprehensive urban planning to optimize space, flow, and community integration.", icon: <PencilRuler size={32} strokeWidth={1.5} />, image: "/assets/images/de87d464ea29a4a31a98f5bd5b0c7b6b.jpeg" }
           ].map((service, i) => (
-            <motion.div key={i} variants={itemVariants} style={{ perspective: 1000 }}>
-              <ServiceCard 
-                title={service.title} 
-                description={service.desc}
-                icon={service.icon}
-                image={service.image}
-              />
-            </motion.div>
+            <ServiceBlock 
+              key={i}
+              index={i}
+              title={service.title} 
+              description={service.desc}
+              icon={service.icon}
+              image={service.image}
+            />
           ))}
-        </motion.div>
+        </div>
       </section>
 
       {/* Portfolio Section */}
