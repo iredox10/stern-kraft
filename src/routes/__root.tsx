@@ -23,10 +23,15 @@ export const Route = createRootRoute({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'TanStack Start Starter',
+        title: 'Stern Kraft Developments',
       },
     ],
     links: [
+      {
+        rel: 'icon',
+        type: 'image/png',
+        href: '/assets/images/IMG_0641.PNG',
+      },
       {
         rel: 'stylesheet',
         href: appCss,
