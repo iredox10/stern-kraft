@@ -1,15 +1,33 @@
 import { Link } from '@tanstack/react-router'
-import { Menu, X } from 'lucide-react'
-import { useState } from 'react'
+import { Menu, X, Sun, Moon } from 'lucide-react'
+import { useState, useEffect } from 'react'
 
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [theme, setTheme] = useState('light')
+
+  useEffect(() => {
+    // Check initial theme from document element (set by our script in __root.tsx)
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    
+    setTheme(currentTheme)
+  }, [])
+
+  const toggleTheme = () => {
+    const newTheme = theme === 'dark' ? 'light' : 'dark'
+    setTheme(newTheme)
+    document.documentElement.setAttribute('data-theme', newTheme)
+    document.documentElement.classList.remove('light', 'dark')
+    document.documentElement.classList.add(newTheme)
+    localStorage.setItem('theme', newTheme)
+  }
 
   return (
     <header className="sticky top-0 z-50 w-full backdrop-blur-md bg-white/80 dark:bg-[#0a1418]/80 border-b border-[var(--line)]">
       <div className="page-wrap flex items-center justify-between h-20">
         <Link to="/" className="flex items-center gap-3">
-          <img src="/assets/images/IMG_0641.PNG" alt="KS Stern Kraft Logo" className="h-12 w-auto object-contain" />
+          <img src="/assets/images/IMG_0641.PNG" alt="KS Stern Kraft Logo" className="h-12 w-auto object-contain dark:invert" />
           <div className="flex flex-col">
             <span className="font-sans font-bold text-lg tracking-tight leading-none text-[var(--sea-ink)]">STERN KRAFT</span>
             <span className="island-kicker !text-[0.6rem] mt-0.5">DEVELOPMENTS</span>
@@ -21,13 +39,28 @@ export function Header() {
           <Link to="/" className="nav-link text-sm font-semibold [&.active]:is-active">Home</Link>
           <a href="#services" className="nav-link text-sm font-semibold">Services</a>
           <a href="#portfolio" className="nav-link text-sm font-semibold">Portfolio</a>
+          <button 
+            onClick={toggleTheme} 
+            className="p-2 text-[var(--sea-ink-soft)] hover:text-[var(--sea-ink)] transition-colors rounded-full hover:bg-[var(--line)]"
+            aria-label="Toggle Dark Mode"
+          >
+            {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+          </button>
           <a href="#contact" className="demo-button text-sm">Contact Us</a>
         </nav>
 
-        {/* Mobile Toggle */}
-        <button className="md:hidden p-2 text-[var(--sea-ink)]" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* Mobile Toggle & Theme */}
+        <div className="flex items-center gap-4 md:hidden">
+          <button 
+            onClick={toggleTheme} 
+            className="p-2 text-[var(--sea-ink-soft)] hover:text-[var(--sea-ink)] transition-colors"
+          >
+            {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+          </button>
+          <button className="p-2 text-[var(--sea-ink)]" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
       
       {/* Mobile Nav */}

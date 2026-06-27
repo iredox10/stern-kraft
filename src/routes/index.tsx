@@ -2,60 +2,127 @@ import { createFileRoute } from '@tanstack/react-router'
 import { Hero } from '../components/Hero'
 import { ServiceCard } from '../components/ServiceCard'
 import { Home, Paintbrush, TreePine, Cuboid, MonitorPlay, PencilRuler } from 'lucide-react'
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
+import React from 'react'
 
 export const Route = createFileRoute('/')({ component: App })
 
+// A reusable 3D tilt image component for the portfolio
+function PortfolioImage({ src, title, subtitle, className, priority = false }: { src: string, title: string, subtitle: string, className?: string, priority?: boolean }) {
+  const x = useMotionValue(0)
+  const y = useMotionValue(0)
+
+  const mouseXSpring = useSpring(x, { stiffness: 300, damping: 20 })
+  const mouseYSpring = useSpring(y, { stiffness: 300, damping: 20 })
+
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["5deg", "-5deg"])
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-5deg", "5deg"])
+  
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    const xPct = (e.clientX - rect.left) / rect.width - 0.5
+    const yPct = (e.clientY - rect.top) / rect.height - 0.5
+    x.set(xPct)
+    y.set(yPct)
+  }
+
+  return (
+    <motion.div
+      style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => { x.set(0); y.set(0) }}
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.6 }}
+      className={`group relative overflow-hidden rounded-3xl cursor-pointer shadow-2xl ${className || ''}`}
+    >
+      <div 
+        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+        style={{ backgroundImage: `url('${src}')`, transform: "translateZ(-20px)" }}
+      ></div>
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-90"></div>
+      
+      <div className="absolute bottom-0 left-0 p-8 md:p-12 transform" style={{ transform: "translateZ(40px)" }}>
+        {priority && <span className="demo-pill !bg-white/10 !text-white !border-white/20 mb-4 backdrop-blur-md">Featured Project</span>}
+        <h3 className={`font-bold text-white mb-2 ${priority ? 'text-3xl md:text-5xl' : 'text-2xl transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300'}`}>
+          {title}
+        </h3>
+        <p className={`text-white/80 ${priority ? 'max-w-xl text-lg' : 'opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100'}`}>
+          {subtitle}
+        </p>
+      </div>
+    </motion.div>
+  )
+}
+
 function App() {
+  const containerVariants = {
+    hidden: {},
+    visible: {
+      transition: { staggerChildren: 0.15 }
+    }
+  }
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 40 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }
+  }
+
   return (
     <main className="w-full">
       <Hero />
       
       {/* Services Section */}
       <section id="services" className="page-wrap py-24">
-        <div className="text-center mb-16">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16"
+        >
           <span className="island-kicker mb-3 block text-center">What We Do</span>
           <h2 className="display-title text-4xl md:text-5xl font-bold text-[var(--sea-ink)]">
             Our Expertise
           </h2>
-        </div>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <ServiceCard 
-            title="Architectural Design" 
-            description="Innovative and sustainable architectural solutions tailored to your unique vision, pushing the boundaries of modern living."
-            icon={<Home size={28} />}
-          />
-          <ServiceCard 
-            title="Interior Design" 
-            description="Crafting spaces that inspire. We balance aesthetics and functionality to create interiors you'll love spending time in."
-            icon={<Paintbrush size={28} />}
-          />
-          <ServiceCard 
-            title="Landscape Design" 
-            description="Seamlessly blending the built environment with nature, creating harmonious and beautiful outdoor living spaces."
-            icon={<TreePine size={28} />}
-          />
-          <ServiceCard 
-            title="Structural Design" 
-            description="Robust structural engineering that ensures safety, longevity, and structural integrity for generations."
-            icon={<Cuboid size={28} />}
-          />
-          <ServiceCard 
-            title="3D Visualization" 
-            description="State-of-the-art 3D rendering and VR walkthroughs so you can experience your project before it's built."
-            icon={<MonitorPlay size={28} />}
-          />
-          <ServiceCard 
-            title="Master Planning" 
-            description="Comprehensive urban and site planning to optimize space, flow, and community engagement."
-            icon={<PencilRuler size={28} />}
-          />
-        </div>
+        </motion.div>
+        
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+        >
+          {[
+            { title: "Architectural Design", desc: "Innovative and sustainable architectural solutions tailored to your unique vision.", icon: <Home size={28} /> },
+            { title: "Interior Design", desc: "Crafting spaces that inspire. We balance aesthetics and functionality.", icon: <Paintbrush size={28} /> },
+            { title: "Landscape Design", desc: "Seamlessly blending the built environment with nature.", icon: <TreePine size={28} /> },
+            { title: "Structural Design", desc: "Robust structural engineering ensuring safety and longevity.", icon: <Cuboid size={28} /> },
+            { title: "3D Visualization", desc: "State-of-the-art 3D rendering so you experience it before it's built.", icon: <MonitorPlay size={28} /> },
+            { title: "Master Planning", desc: "Comprehensive urban planning to optimize space and flow.", icon: <PencilRuler size={28} /> }
+          ].map((service, i) => (
+            <motion.div key={i} variants={itemVariants} style={{ perspective: 1000 }}>
+              <ServiceCard 
+                title={service.title} 
+                description={service.desc}
+                icon={service.icon}
+              />
+            </motion.div>
+          ))}
+        </motion.div>
       </section>
 
       {/* Portfolio Section */}
       <section id="portfolio" className="bg-[var(--foam)] py-24 border-y border-[var(--line)]">
         <div className="page-wrap">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6"
+          >
             <div>
               <span className="island-kicker mb-3 block">Selected Works</span>
               <h2 className="display-title text-4xl md:text-5xl font-bold text-[var(--sea-ink)]">
@@ -65,45 +132,43 @@ function App() {
             <button className="demo-button demo-button-secondary self-start md:self-auto">
               View All Projects
             </button>
-          </div>
+          </motion.div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Featured Project */}
-            <div className="group relative overflow-hidden rounded-3xl md:col-span-2 h-[400px] md:h-[600px]">
-              <div className="absolute inset-0 bg-[url('/assets/images/IMG_0336.jpeg')] bg-cover bg-center transition-transform duration-700 group-hover:scale-105"></div>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80"></div>
-              <div className="absolute bottom-0 left-0 p-8 md:p-12">
-                <span className="demo-pill !bg-white/10 !text-white !border-white/20 mb-4 backdrop-blur-md">Featured Project</span>
-                <h3 className="text-3xl md:text-5xl font-bold text-white mb-2">The Modernist Villa</h3>
-                <p className="text-white/80 max-w-xl text-lg">A stunning contemporary residence blending seamlessly with its natural surroundings.</p>
-              </div>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6" style={{ perspective: 1200 }}>
+            <PortfolioImage 
+              src="/assets/images/IMG_0336.jpeg" 
+              title="The Modernist Villa" 
+              subtitle="A stunning contemporary residence blending seamlessly with its natural surroundings." 
+              className="md:col-span-2 h-[400px] md:h-[600px]"
+              priority={true}
+            />
             
-            {/* Standard Projects */}
-            <div className="group relative overflow-hidden rounded-3xl h-[350px]">
-              <div className="absolute inset-0 bg-[url('/assets/images/6784a5f59a925fa99ddd7d77c0e6728e.jpeg')] bg-cover bg-center transition-transform duration-700 group-hover:scale-105"></div>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/0 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-90"></div>
-              <div className="absolute bottom-0 left-0 p-8 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                <h3 className="text-2xl font-bold text-white mb-1">Urban Oasis</h3>
-                <p className="text-white/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Interior Design & Styling</p>
-              </div>
-            </div>
+            <PortfolioImage 
+              src="/assets/images/6784a5f59a925fa99ddd7d77c0e6728e.jpeg" 
+              title="Urban Oasis" 
+              subtitle="Interior Design & Styling" 
+              className="h-[350px]"
+            />
             
-            <div className="group relative overflow-hidden rounded-3xl h-[350px]">
-              <div className="absolute inset-0 bg-[url('/assets/images/IMG_1815.jpeg')] bg-cover bg-center transition-transform duration-700 group-hover:scale-105"></div>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/0 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-90"></div>
-              <div className="absolute bottom-0 left-0 p-8 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                <h3 className="text-2xl font-bold text-white mb-1">Skyline Penthouse</h3>
-                <p className="text-white/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Architectural Renovation</p>
-              </div>
-            </div>
+            <PortfolioImage 
+              src="/assets/images/IMG_1815.jpeg" 
+              title="Skyline Penthouse" 
+              subtitle="Architectural Renovation" 
+              className="h-[350px]"
+            />
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
       <section className="page-wrap py-24 md:py-32 relative">
-        <div className="island-shell relative overflow-hidden rounded-[2.5rem] p-10 md:p-20 text-center flex flex-col items-center">
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="island-shell relative overflow-hidden rounded-[2.5rem] p-10 md:p-20 text-center flex flex-col items-center"
+        >
           <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,var(--hero-a),transparent_70%)] opacity-50"></div>
           
           <h2 className="display-title text-3xl md:text-5xl font-bold text-[var(--sea-ink)] mb-6 relative z-10">
@@ -120,7 +185,7 @@ function App() {
               Browse More Work
             </a>
           </div>
-        </div>
+        </motion.div>
       </section>
     </main>
   )

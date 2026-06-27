@@ -1,8 +1,10 @@
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
+import { HeadContent, Scripts, createRootRoute, useRouterState } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import { Footer } from '../components/Footer'
 import { Header } from '../components/Header'
+import { CustomCursor } from '../components/CustomCursor'
+import { AnimatePresence, motion } from 'framer-motion'
 
 import appCss from '../styles.css?url'
 
@@ -33,6 +35,8 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  const routerState = useRouterState()
+  
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -40,8 +44,20 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body className="font-sans antialiased [overflow-wrap:anywhere] selection:bg-[rgba(79,184,178,0.24)]">
+        <CustomCursor />
         <Header />
-        {children}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={routerState.location.pathname}
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="flex-1 flex flex-col"
+          >
+            {children}
+          </motion.div>
+        </AnimatePresence>
         <Footer />
         <TanStackDevtools
           config={{
